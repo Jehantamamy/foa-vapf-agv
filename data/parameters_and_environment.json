@@ -1,0 +1,118 @@
+{
+  "status": "Companion Reproducibility Dataset (Manuscript Under Peer Review - Unpublished)",
+  "reference_software_environment": {
+    "python_version": "3.11.9",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "matplotlib_version": "3.11.0",
+    "reference_cpu_in_paper": "AMD Ryzen 7 5800H (3.20 GHz, single-thread execution)",
+    "control_loop_dt_s": 0.05,
+    "control_loop_hz": 20.0,
+    "mission_timeout_s": 80.0
+  },
+  "agv_plant_iso3691_4": {
+    "wheelbase_L_m": 1.2,
+    "width_Wv_m": 0.8,
+    "front_overhang_Lf_m": 0.2,
+    "rear_overhang_Lr_m": 0.2,
+    "total_length_Ltot_m": 1.6,
+    "enclosure_3disc_radius_rbody_m": 0.5,
+    "enclosure_3disc_lambdas": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "v_max_mps": 1.25,
+    "a_max_mps2": 1.0,
+    "delta_max_deg": 35.0,
+    "delta_rate_max_deg_s": 45.0,
+    "kappa_max_inv_m": 0.5835,
+    "R_min_m": 1.7138,
+    "dynamic_plant_7dof": {
+      "mass_kg": 380.0,
+      "yaw_inertia_Iz_kgm2": 100.0,
+      "tau_v_s": 0.08,
+      "tau_delta_s": 0.06,
+      "dry_concrete": {
+        "mu": 0.55,
+        "c_alpha_N_rad": 18000.0
+      },
+      "wet_epoxy": {
+        "mu": 0.3,
+        "c_alpha_N_rad": 9000.0
+      },
+      "combined_fault_stress": {
+        "mu": 0.35,
+        "c_alpha_N_rad": 10000.0,
+        "lidar_noise_std_m": 0.025,
+        "loc_pos_std_m": 0.03,
+        "loc_th_std_deg": 1.5,
+        "actuation_delay_ms": 50.0,
+        "seeds": "800..809 across 4 canonical scenarios (40 runs)"
+      }
+    }
+  },
+  "foa_vapf_invariant_hyperparameters": {
+    "ka": 2.5,
+    "d0_m": 3.0,
+    "kr": 0.35,
+    "kv": 2.65,
+    "k_dyn": 4.2,
+    "v_stat_latch_mps": 0.16,
+    "rho_static_m": 3.25,
+    "tau_react_s": 2.2,
+    "delta_safe_m": 0.18,
+    "goal_tolerance_eps_g_m": 0.35,
+    "delta_esc_m": 0.6,
+    "gamma_cluster": 1.65,
+    "alpha": 0.65,
+    "memory_len_M": 15,
+    "T_mem_s": 0.75,
+    "tau_d_s": 0.55,
+    "tau_f_s": 0.06
+  },
+  "seed_registry": {
+    "scenario_4b_5agent": {
+      "seed": 7,
+      "lidar_noise_std_m": 0.02
+    },
+    "ablation_sc2_noisy": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lidar_noise_std_m": 0.025
+    },
+    "sensitivity_alpha_noisy": {
+      "seeds": "0..9",
+      "lidar_noise_std_m": 0.025
+    },
+    "randomized_50_warehouse": {
+      "env_seeds": "1000..1049 (via trial_seed 0..49)",
+      "sensor_seeds": "500..549",
+      "lidar_noise_std_m": 0.01
+    },
+    "dynamic_7dof_combined": {
+      "seeds": "800..809",
+      "runs": 40
+    },
+    "monte_carlo_noise_delay": {
+      "seeds": "0..19",
+      "sigma_m": [
+        0.0,
+        0.02,
+        0.04,
+        0.06
+      ],
+      "latency_steps": 1
+    },
+    "wcet_benchmark": {
+      "seed": 42,
+      "n_obs": 20,
+      "warmup_iters": 15
+    }
+  }
+}

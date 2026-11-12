@@ -1,0 +1,9 @@
+variant,sc1a_status,sc1a_obb,sc1b_status,sc1b_obb,sc1c_status,sc1c_obb,sc1d_status,turn_status,sc2_status,sc2_wear,sc2_noisy_wear,sc4b_status,sc4b_obb,pass_count
+w/o Front-Axle Guide (c1 ref.),Col.,-0.01,Col.,-0.01,Col.,-0.01,OK,OK,Col.,0.71,0.64,Col.,-0.01,2
+w/o C1 Pure-Pursuit (sin(e_psi)),OK,0.18,OK,0.33,OK,0.13,OK,Trap,OK,0.83,15.1,OK,0.53,6
+w/o Vortex Circulation (kv=0),Col.,-0.0,Col.,-0.0,Col.,-0.0,OK,OK,Trap,6.59,23.86,OK,0.23,3
+w/o Hysteresis Chirality Lock,Col.,-0.0,Col.,-0.0,Col.,-0.01,OK,OK,OK,0.96,15.11,Col.,-0.0,3
+w/o Dynamic Cone (k_dyn=0),OK,0.18,OK,0.33,OK,0.13,OK,OK,OK,0.83,15.1,Col.,-0.01,6
+w/o Fractional Filter (alpha=0),OK,0.25,OK,0.39,OK,0.17,OK,OK,OK,1.07,6.06,OK,0.53,7
+w/ Integer PD Filter (alpha=1.0),OK,0.17,OK,0.32,OK,0.12,OK,OK,OK,1.93,20.78,OK,0.45,7
+Full Proposed FOA-VAPF,OK,0.18,OK,0.33,OK,0.13,OK,OK,OK,0.83,15.1,OK,0.53,7

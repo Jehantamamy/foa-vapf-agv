@@ -1,0 +1,33 @@
+scenario,planner,status,success,collision,steps,total_time_s,path_length_m,steer_tv_rad,yaw_tv_rad,wear_energy_rad2_s,min_c_3disc_m,min_c_obb_m,max_curv_inv_m,max_steer_rate_deg_s,mean_step_ms,p99_step_ms,max_step_ms
+scenario_1_ushape,Classical APF,Collision,False,True,313,15.65,4.17,0.69,0.32,0.53,-0.16,-0.0,0.584,45.0,0.421,0.477,0.5
+scenario_1_ushape,Improved APF,Collision,False,True,313,15.65,4.17,0.69,0.32,0.53,-0.16,-0.0,0.584,45.0,0.419,0.531,0.743
+scenario_1_ushape,FO-APF,Collision,False,True,313,15.65,4.16,0.93,0.34,0.72,-0.15,-0.0,0.584,45.0,0.444,0.506,0.532
+scenario_1_ushape,VAPF (No Lock),Collision,False,True,316,15.8,4.17,3.72,0.21,2.91,-0.25,-0.0,0.584,45.0,0.447,0.857,4.886
+scenario_1_ushape,Ackermann DWA,Trapped,False,False,1601,80.05,3.73,0.0,0.0,0.0,0.2,0.47,0.0,0.0,2.32,3.675,15.54
+scenario_1_ushape,Ackermann CBF-QP,Trapped,False,False,1601,80.05,3.81,0.0,0.0,0.0,0.12,0.39,0.0,0.0,0.849,1.433,34.914
+scenario_1_ushape,Ackermann NMPC,Collision,False,True,81,4.05,4.25,0.0,0.0,0.0,-0.3,-0.05,0.0,0.0,28.368,143.814,144.041
+scenario_1_ushape,Proposed FOA-VAPF,Success,True,False,772,38.6,12.63,5.18,4.11,3.09,0.08,0.18,0.584,45.0,0.408,0.639,0.82
+scenario_2_narrow_corridor,Classical APF,Success,True,False,1016,50.8,12.99,17.28,3.53,12.53,0.15,0.25,0.584,45.0,0.756,1.398,1.675
+scenario_2_narrow_corridor,Improved APF,Success,True,False,1008,50.4,12.99,17.31,3.46,12.56,0.15,0.25,0.584,45.0,0.735,1.218,1.376
+scenario_2_narrow_corridor,FO-APF,Trapped,False,False,1601,80.05,1.81,4.32,0.39,3.34,0.44,0.53,0.584,45.0,0.759,1.308,1.622
+scenario_2_narrow_corridor,VAPF (No Lock),Success,True,False,846,42.3,12.91,4.36,2.71,1.03,0.12,0.22,0.402,45.0,0.759,1.411,1.621
+scenario_2_narrow_corridor,Ackermann DWA,Trapped,False,False,1601,80.05,4.71,1.93,0.41,1.07,0.05,0.15,0.584,45.0,6.989,8.729,39.838
+scenario_2_narrow_corridor,Ackermann CBF-QP,Trapped,False,False,1601,80.05,4.82,3.08,0.7,2.15,0.15,0.3,0.584,45.0,0.828,1.384,39.467
+scenario_2_narrow_corridor,Ackermann NMPC,Success,True,False,220,11.0,12.86,3.43,2.36,1.58,0.09,0.19,0.473,42.8,50.15,124.665,149.266
+scenario_2_narrow_corridor,Proposed FOA-VAPF,Success,True,False,854,42.7,12.88,4.19,2.61,0.83,0.11,0.21,0.415,45.0,0.798,1.452,1.694
+scenario_3_dense_clutter,Classical APF,Success,True,False,713,35.65,15.22,10.1,3.57,5.45,0.36,0.45,0.584,45.0,0.326,0.503,33.241
+scenario_3_dense_clutter,Improved APF,Success,True,False,709,35.45,15.22,9.97,3.52,5.45,0.36,0.45,0.584,45.0,0.283,0.428,0.809
+scenario_3_dense_clutter,FO-APF,Success,True,False,661,33.05,15.19,7.94,3.17,3.83,0.35,0.45,0.584,45.0,0.315,0.556,0.9
+scenario_3_dense_clutter,VAPF (No Lock),Success,True,False,649,32.45,15.17,6.85,3.19,2.4,0.3,0.4,0.526,45.0,0.286,0.503,0.917
+scenario_3_dense_clutter,Ackermann DWA,Success,True,False,452,22.6,15.01,2.23,0.67,1.21,0.05,0.14,0.584,45.0,1.782,3.016,3.243
+scenario_3_dense_clutter,Ackermann CBF-QP,Success,True,False,316,15.8,15.04,3.72,0.98,2.22,0.18,0.26,0.58,45.0,0.408,0.819,1.028
+scenario_3_dense_clutter,Ackermann NMPC,Success,True,False,253,12.65,15.0,1.84,0.85,0.84,0.08,0.18,0.347,45.0,30.931,126.187,150.812
+scenario_3_dense_clutter,Proposed FOA-VAPF,Success,True,False,669,33.45,15.14,6.46,3.08,2.4,0.27,0.37,0.584,45.0,0.316,0.594,0.918
+scenario_4_dynamic,Classical APF,Collision,False,True,152,7.6,6.43,0.89,0.28,0.45,-0.17,-0.01,0.584,45.0,0.104,0.129,0.197
+scenario_4_dynamic,Improved APF,Collision,False,True,152,7.6,6.43,0.89,0.28,0.45,-0.17,-0.01,0.584,45.0,0.11,0.21,0.26
+scenario_4_dynamic,FO-APF,Collision,False,True,156,7.8,6.36,0.95,0.31,0.45,-0.16,-0.01,0.584,45.0,0.134,0.194,0.703
+scenario_4_dynamic,VAPF (No Lock),Collision,False,True,156,7.8,6.21,1.21,0.57,0.39,-0.06,-0.0,0.584,45.0,0.105,0.13,0.142
+scenario_4_dynamic,Ackermann DWA,Collision,False,True,162,8.1,5.34,1.14,0.28,0.65,-0.1,-0.02,0.379,45.0,0.944,1.493,1.608
+scenario_4_dynamic,Ackermann CBF-QP,Collision,False,True,159,7.95,7.06,0.61,0.4,0.47,-0.07,-0.01,0.584,45.0,0.341,0.612,0.634
+scenario_4_dynamic,Ackermann NMPC,Success,True,False,200,10.0,11.68,2.16,1.15,1.35,0.07,0.15,0.574,45.0,30.161,108.916,151.606
+scenario_4_dynamic,Proposed FOA-VAPF,Success,True,False,683,34.15,11.99,8.62,2.29,5.5,0.14,0.22,0.584,45.0,0.138,0.279,0.321

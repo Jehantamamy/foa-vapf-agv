@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "FOA-VAPF: Companion Simulation Code and Experimental Dataset for Ackermann Autonomous Ground Vehicles"
+message: "This repository accompanies a research manuscript currently under peer review (unpublished). If you use this code or dataset, please cite it using the metadata below."
+type: software
+version: "0.1.0-preprint"
+date-released: "2026-11-12"
+license: MIT
+repository-code: "https://github.com/Jehantamamy/foa-vapf-agv"
+url: "https://github.com/Jehantamamy/foa-vapf-agv"
+authors:
+  - family-names: "Tamamy"
+    given-names: "Aries Jehan"
+    email: "jehantammy@dsn.dinus.ac.id"
+    orcid: "https://orcid.org/0009-0004-3195-0698"
+    affiliation: "Universitas Gadjah Mada; Universitas Dian Nuswantoro"
+  - family-names: "Cahyadi"
+    given-names: "Adha Imam"
+    email: "masimam@jteti.ugm.edu"
+    orcid: "https://orcid.org/0000-0002-9825-2630"
+    affiliation: "Department of Electrical and Information Engineering, Universitas Gadjah Mada"
+  - family-names: "Ardiyanto"
+    given-names: "Igi"
+    email: "igi@ugm.ac.id"
+    affiliation: "Department of Electrical and Information Engineering, Universitas Gadjah Mada"
+preferred-citation:
+  type: unpublished
+  title: "Fractional-Order Adaptive Vortex Potential Field for Ackermann Autonomous Ground Vehicles"
+  authors:
+    - family-names: "Tamamy"
+      given-names: "Aries Jehan"
+    - family-names: "Cahyadi"
+      given-names: "Adha Imam"
+    - family-names: "Ardiyanto"
+      given-names: "Igi"
+  year: 2026
+  notes: "Working paper / manuscript currently under peer review (not yet published)."
+

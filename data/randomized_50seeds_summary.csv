@@ -1,0 +1,8 @@
+planner,arrivals_out_of_50,arrival_rate_pct,stalls_out_of_50,collisions_out_of_50,S_mean_m,S_ci95_m,Tf_mean_s,Tf_ci95_s,Jd_mean_rad,Jd_ci95_rad,Ewear_mean_rad2_s,Ewear_ci95_rad2_s,paired_mutual_seeds,wilcoxon_two_sided_p
+Classical APF,29,58.0,0,21,12.8,0.1,47.58,1.89,20.19,1.2,14.13,0.91,29,3.725290e-09
+Improved APF,29,58.0,0,21,12.78,0.11,47.12,1.87,19.3,1.13,13.64,0.87,29,3.725290e-09
+FO-APF,29,58.0,0,21,12.77,0.1,44.98,2.06,23.75,1.51,17.37,1.18,29,3.725290e-09
+VAPF (No Lock),30,60.0,0,20,12.7,0.1,40.59,0.83,9.01,0.44,4.32,0.32,30,1.731126e-06
+Ackermann DWA,0,0.0,43,7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,
+Ackermann CBF-QP,2,4.0,40,8,12.68,0.07,18.57,0.64,8.6,0.58,5.9,0.54,2,
+Proposed FOA-VAPF,48,96.0,0,2,14.22,0.57,41.53,1.47,13.13,0.91,7.79,0.64,48,REF

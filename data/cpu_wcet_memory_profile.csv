@@ -1,0 +1,6 @@
+planner,n_obstacles_bench,memory_len_M,python_mean_ms,python_std_ms,python_p95_ms,python_p99_ms,python_max_ms,static_state_ram_bytes_approx,static_state_ram_kb,cortex_m7_480mhz_budget
+Classical APF,20,0,0.313,0.007,0.323,0.343,0.397,260,0.26,< 10 us
+Proposed FOA-VAPF,20,15,0.365,0.012,0.376,0.402,0.607,560,0.55,"< 18 us (~8,500 cycles)"
+Ackermann CBF-QP,20,0,0.468,0.016,0.502,0.54,0.556,2048,2.0,"~ 46 us (~22,000 cycles)"
+Ackermann DWA,20,0,1.754,0.096,1.938,2.103,2.34,12288,12.0,~ 2.3 ms (~1.1M cycles)
+Ackermann NMPC,20,0,167.517,2.014,170.197,171.273,182.787,51200,50.0,> 20 ms (> 10M cycles)

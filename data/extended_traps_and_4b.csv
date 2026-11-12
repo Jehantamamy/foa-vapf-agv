@@ -1,0 +1,27 @@
+scenario,planner,status,success,collision,total_time_s,path_length_m,steer_tv_rad,wear_energy_rad2_s,min_c_obb_m,mean_step_ms
+sc1b_oblique,Classical APF,Collision,False,True,25.3,4.79,2.63,2.0,-0.0,0.424
+sc1b_oblique,Improved APF,Collision,False,True,25.3,4.79,2.63,2.0,-0.0,0.408
+sc1b_oblique,FO-APF,Collision,False,True,24.75,4.79,5.14,3.96,-0.0,0.47
+sc1b_oblique,VAPF (No Lock),Collision,False,True,17.55,4.51,3.51,2.64,-0.0,0.403
+sc1b_oblique,Ackermann DWA,Trapped,False,False,80.05,4.03,2.06,0.87,0.46,1.85
+sc1b_oblique,Ackermann CBF-QP,Trapped,False,False,80.05,4.12,0.42,0.23,0.35,0.792
+sc1b_oblique,Proposed FOA-VAPF,Success,True,False,30.8,12.81,4.95,2.89,0.33,0.442
+sc1c_vfunnel,Classical APF,Collision,False,True,19.8,3.83,10.74,8.43,-0.0,0.31
+sc1c_vfunnel,Improved APF,Collision,False,True,19.8,3.83,10.74,8.43,-0.0,0.31
+sc1c_vfunnel,FO-APF,Collision,False,True,20.25,3.83,11.84,9.29,-0.0,0.351
+sc1c_vfunnel,VAPF (No Lock),Collision,False,True,9.0,3.84,1.51,1.1,-0.01,0.304
+sc1c_vfunnel,Ackermann DWA,Trapped,False,False,80.05,3.56,0.0,0.0,0.27,1.523
+sc1c_vfunnel,Ackermann CBF-QP,Trapped,False,False,80.05,3.58,0.0,0.0,0.25,0.66
+sc1c_vfunnel,Proposed FOA-VAPF,Success,True,False,38.45,12.78,4.95,3.22,0.13,0.305
+sc1d_gnron,Classical APF,Trapped,False,False,80.05,8.12,4.33,2.82,0.27,0.118
+sc1d_gnron,Improved APF,Success,True,False,24.0,8.71,2.86,1.52,0.27,0.102
+sc1d_gnron,FO-APF,Success,True,False,21.9,8.63,2.55,1.26,0.34,0.13
+sc1d_gnron,VAPF (No Lock),Success,True,False,16.9,8.58,2.31,0.68,0.41,0.104
+sc1d_gnron,Ackermann DWA,Trapped,False,False,80.05,1.79,0.02,0.01,0.46,0.932
+sc1d_gnron,Ackermann CBF-QP,Success,True,False,10.9,8.57,3.34,2.17,0.25,0.328
+sc1d_gnron,Proposed FOA-VAPF,Success,True,False,17.5,8.56,2.19,0.57,0.36,0.136
+sc4b_5agent_maneuvering,Classical APF,Collision,False,True,6.15,6.58,0.53,0.35,-0.01,0.152
+sc4b_5agent_maneuvering,VAPF (No Lock),Collision,False,True,6.55,6.32,0.85,0.46,-0.01,0.146
+sc4b_5agent_maneuvering,Ackermann DWA,Success,True,False,15.95,12.01,2.66,1.68,0.12,1.124
+sc4b_5agent_maneuvering,Ackermann CBF-QP,Collision,False,True,6.25,6.53,0.61,0.47,-0.02,0.317
+sc4b_5agent_maneuvering,Proposed FOA-VAPF,Success,True,False,21.55,12.24,12.65,9.1,0.53,0.206

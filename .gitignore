@@ -1,0 +1,38 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*
+
+# Unsafe serialization caches (this repository uses open CSV, JSON, and safe NPZ only)
+*.pkl
+*.pickle
+
+# SAFETY GUARD FOR UNPUBLISHED MANUSCRIPT:
+# Prevent accidental git-add of private manuscript drafts, cover letters, or review files
+manuscript*.tex
+manuscript*.pdf
+manuscript*.bbl
+title_page*
+COVER_LETTER*
+declaration_of_interest*
+ready.pdf
+submission_package*
+version_backups/
+
+# Optional local anonymous export archive
+foa-vapf-anonymous-supplement.zip
+

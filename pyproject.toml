@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foa-vapf-agv"
+version = "0.1.0-preprint"
+description = "Replicable simulation code and raw experimental datasets for Fractional-Order Adaptive Vortex Potential Field (FOA-VAPF) on Ackermann Autonomous Ground Vehicles (manuscript under peer review)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Aries Jehan Tamamy", email = "jehantammy@dsn.dinus.ac.id"},
+    {name = "Adha Imam Cahyadi", email = "masimam@jteti.ugm.edu"},
+    {name = "Igi Ardiyanto", email = "igi@ugm.ac.id"}
+]
+keywords = [
+    "autonomous ground vehicle",
+    "ackermann steering",
+    "artificial potential field",
+    "fractional-order control",
+    "vortex potential field",
+    "control barrier functions",
+    "reproducible robotics"
+]
+dependencies = [
+    "numpy>=1.24.0,<3.0.0",
+    "scipy>=1.10.0,<2.0.0",
+    "matplotlib>=3.7.0,<4.0.0"
+]
+
+[project.urls]
+Repository = "https://github.com/Jehantamamy/foa-vapf-agv"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
