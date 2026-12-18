@@ -38,8 +38,11 @@ foa-vapf-agv/
 │   ├── extended_traps_and_4b.csv         # Tilted U-trap, V-funnel, severe GNRON, & 5-agent maneuvering 4b
 │   ├── ablation_leave_one_out.csv        # 8 controller variants across 7 diagnostic scenarios + 25mm noisy wear
 │   ├── sensitivity_fractional_filter.csv # Sweeps over order alpha, memory M, and sampling rate f_s (10-50 Hz)
-│   ├── randomized_50seeds_raw_trials.csv # All 350 individual trials (7 planners x 50 seeds, unfiltered)
-│   ├── randomized_50seeds_summary.csv    # Mean +/- 95% CI & paired two-sided Wilcoxon p-values
+│   ├── randomized_100seeds_raw_trials.csv# All 700 individual trials (7 planners x 100 seeds, unfiltered)
+│   ├── randomized_100seeds_summary.csv   # Wilson 95% CI, McNemar & Wilcoxon (W, Z, p_Holm, r_rb)
+│   ├── randomized_100seeds_summary.json  # Complete structured N=100 statistical audit & Class A/B split
+│   ├── randomized_50seeds_raw_trials.csv # Original 350 individual trials (seeds 0..49 subset)
+│   ├── randomized_50seeds_summary.csv    # Original N=50 summary table
 │   ├── dynamic_7dof_raw_trials.csv       # All 48 runs on 7-state tire-slip plant (dry, wet, & 40-run fault stress)
 │   ├── monte_carlo_noise_delay_raw.csv   # All 320 runs (4 planners x 4 LiDAR noise levels x 20 seeds + 50ms lag)
 │   ├── cpu_wcet_memory_profile.csv       # 1,000-cycle warm-cache Python latency, SRAM bytes, & Cortex-M7 budget
@@ -88,14 +91,14 @@ python scripts/run_experiments.py --full
 
 ### Summary of Benchmark Outcomes (Fixed Hyperparameters Across All Runs)
 - **Canonical Scenarios 1–4:** FOA-VAPF completes **4/4 (100%)** scenarios collision-free ($C_{OBB} \ge +0.18\text{ m}$), cutting Scenario 2 narrow-aisle steering variation by **75.8%** ($4.19$ vs. $17.28\text{ rad}$) and actuator wear by **93.4%** ($0.83$ vs. $12.53\text{ rad}^2/\text{s}$) compared with Classical APF.
-- **$N = 50$ Randomized Warehouse Trials (`data/randomized_50seeds_raw_trials.csv`):** Mapless local navigation without global waypoints yields **96.0% (48/50)** arrival for FOA-VAPF ($E_{wear} = 7.79 \pm 0.64\text{ rad}^2/\text{s}$, Wilcoxon $p < 0.001$ vs. Classical/Improved/FO-APF).
+- **$N = 100$ Randomized Warehouse Trials (`data/randomized_100seeds_raw_trials.csv`):** Mapless local navigation without global waypoints (seeds `0..99`, $10\text{ mm}$ LiDAR noise, causal velocity tracking) yields **93.0% (93/100; Wilson 95% CI [86.3, 96.6]%)** arrival for FOA-VAPF—including **58/60 (96.7%)** on Class A aisles and **35/40 (87.5%)** on Class B concave U-bays + 2 curving agents where all six baselines score **0/40 (0.0%)** (McNemar $p_{\text{Holm}} \le 2.16 \times 10^{-8}$). On $n=57$ paired Class A aisles, FOA-VAPF cuts actuator wear by **32.4%–46.8%** vs. Classical/Improved/FO-APF ($W=0, Z=+6.57, p_{\text{Holm}}=2.06 \times 10^{-10}, r_{\text{rb}}=+1.000$).
 - **7-State Tire-Slip Dynamic Plant (`data/dynamic_7dof_raw_trials.csv`):** Achieves **4/4** arrival on dry concrete ($\mu = 0.55$, $|\alpha_{tire}|_{\max} = 2.80^\circ$) and wet epoxy ($\mu = 0.30$, $|\alpha_{tire}|_{\max} = 2.94^\circ$), and **92.5% (37/40)** arrival under simultaneous slippery floor ($\mu = 0.35$), servo lags, $25\text{ mm}$ LiDAR noise, Gauss–Markov pose drift ($30\text{ mm}$, $1.5^\circ$), online velocity tracking, and $50\text{ ms}$ actuation delay ($|\alpha_{tire}|_{\max} = 3.07^\circ$).
 - **Embedded Footprint (`data/cpu_wcet_memory_profile.csv`):** Executes in **$0.365\text{ ms}$ mean ($0.402\text{ ms}$ P99)** in single-thread Python using **$< 600\text{ bytes}$** of static `float32` controller RAM.
 
 ### Honest Disclosure of Failure Cases & Scope Boundaries
 To support fair comparison and future research, all non-ideal behaviors and failure cases are retained unfiltered in `data/`:
 1. **Simulation-Only Validation Scope:** All experiments in this release are numerical simulations (5-state kinematic and 7-state tire-slip dynamic plants). Physical trials on an instrumented warehouse pallet AGV are planned as future work.
-2. **Multi-Agent Bay-Exit Pinch Cases (`2/50` in `randomized_50seeds_raw_trials.csv`):** Because all planners run strictly as mapless local controllers without a global planner (e.g., Hybrid A*), FOA-VAPF incurs 2 grazing collisions (`trial_seed=5` and `trial_seed=17`, `min_c_obb = -0.00 m`, i.e., $< 5\text{ mm}$ bumper contact) out of 50 seeds when two curving obstacles pinch the AGV near a tilted concave bay exit.
+2. **Multi-Agent Bay-Exit Pinch & Tight Aisle-Entry Cases (`7/100` in `randomized_100seeds_raw_trials.csv`):** Running strictly mapless without a global planner, FOA-VAPF incurs 6 grazing contacts (`C_OBB` in `[-0.01, -0.00] m`: Class B seeds `5, 17, 50, 65` when curving agents pinch bay exits; Class A seeds `66, 71` at steep aisle-entry poses) and 1 collision-free timeout (`seed=80`, `C_OBB = +0.16 m`). On noisy Class A aisles ($n=58$), zero-order VAPF (No Lock) incurs lower wear (`4.23` vs. `9.09 rad^2/s`) because fractional lead ($\alpha=0.65$) amplifies $10\text{ mm}$ LiDAR jitter, while VAPF fails `40/40` Class B concave bays.
 3. **Soft Potential Barrier Under Compound Faults (`3/40` in `dynamic_7dof_raw_trials.csv`):** Potential fields do not guarantee hard set invariance when slippery tires, localization drift, noisy velocity estimation, and $50\text{ ms}$ transport delay coincide ($7.5\%$ collision rate in the worst-case 40-run stress regime). Real AGV deployments require an independent ISO 3691-4 safety-laser emergency stop zone.
 4. **Raw Unsmoothed Derivative Noise (`ablation_leave_one_out.csv`):** When raw $25\text{ mm}$ white range jitter is injected directly without front-end scan filtering, $\alpha = 0$ exhibits lower actuator wear ($6.06\text{ rad}^2/\text{s}$) than derivative-enabled filters ($\alpha = 0.65$: $15.10\text{ rad}^2/\text{s}$; integer PD $\alpha = 1.0$: $20.78\text{ rad}^2/\text{s}$), illustrating the classic phase-lead vs. sensor-noise trade-off.
 

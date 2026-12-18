@@ -95,6 +95,14 @@
       "sensor_seeds": "500..549",
       "lidar_noise_std_m": 0.01
     },
+    "randomized_100_warehouse": {
+      "env_seeds": "1000..1099 (via seed 0..99; PCG64)",
+      "sensor_seeds": "500..599",
+      "lidar_noise_std_m": 0.01,
+      "estimate_vel": true,
+      "class_A_aisles": 60,
+      "class_B_concave_ubays": 40
+    },
     "dynamic_7dof_combined": {
       "seeds": "800..809",
       "runs": 40

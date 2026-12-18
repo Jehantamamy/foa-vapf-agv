@@ -21,7 +21,7 @@ import math
 import os
 import sys
 import numpy as np
-from scipy.stats import wilcoxon
+from scipy.stats import wilcoxon, binomtest, rankdata
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(REPO_ROOT, "data")
@@ -142,6 +142,31 @@ def main():
     print("       -> Transparent failure disclosure in N=50 for Proposed FOA-VAPF:")
     for fr in failed_50:
         print(f"          * trial_seed={fr['trial_seed']} ({fr['topology']}): status={fr['status']}, min_c_obb={fr['min_c_obb_m']} m, steps={fr['steps']}")
+
+    # 4b. N=100 Randomized Warehouse Raw Trial Re-computation & Failure Disclosure
+    raw100 = read_csv_rows("randomized_100seeds_raw_trials.csv")
+    assert len(raw100) == 700, f"Expected 700 raw trial rows (7x100), found {len(raw100)}"
+    by_p100 = {}
+    for r in raw100:
+        by_p100.setdefault(r["planner"], []).append(r)
+    prop100 = by_p100["Proposed FOA-VAPF"]
+    arr100 = sum(int(r["success"]) for r in prop100)
+    ca100 = sum(int(r["success"]) for r in prop100 if r["map_class"] == "Class_A_Aisle")
+    cb100 = sum(int(r["success"]) for r in prop100 if r["map_class"] == "Class_B_ConcaveUBay")
+    ew100_m, ew100_ci = ci95([float(r["wear_energy_rad2_s"]) for r in prop100 if int(r["success"]) == 1])
+    assert arr100 == 93 and ca100 == 58 and cb100 == 35, f"Unexpected N=100 arrivals: {arr100} ({ca100}/{cb100})"
+    for bname in ["Classical APF", "Improved APF", "FO-APF", "VAPF (No Lock)"]:
+        brecs = by_p100[bname]
+        pb, pp = [], []
+        for rb, rp in zip(brecs, prop100):
+            if int(rb["success"]) == 1 and int(rp["success"]) == 1:
+                pb.append(float(rb["wear_energy_rad2_s"]))
+                pp.append(float(rp["wear_energy_rad2_s"]))
+        w_res = wilcoxon(np.array(pb) - np.array(pp), alternative="two-sided")
+        assert w_res.pvalue < 1e-9, f"Expected N=100 Wilcoxon p < 1e-9 vs {bname}, got {w_res.pvalue}"
+    failed_100 = [r for r in prop100 if int(r["success"]) == 0]
+    print(f"[PASS] N=100 randomized warehouse trials (700 raw rows): FOA-VAPF arrival = {arr100}/100 (93.0%; Class A={ca100}/60, Class B={cb100}/40), E_wear = {ew100_m:.2f} +/- {ew100_ci:.2f} rad^2/s (paired Wilcoxon p < 1e-9)")
+    print(f"       -> Transparent failure disclosure in N=100 ({len(failed_100)} cases): seeds {[int(r['seed']) for r in failed_100]}")
 
     # 5. 7-DOF Dynamic Bicycle Plant Raw Trial Re-computation & Failure Disclosure
     dyn7 = read_csv_rows("dynamic_7dof_raw_trials.csv")
